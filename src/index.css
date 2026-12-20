@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #08090B;
+  --color-carbon: #111318;
+  --color-graphite: #191C22;
+  --color-silver: #C0C0C0;
+  --color-platinum: #F5F5F5;
+}
+
+:root {
+  --vx-bg: #F3F4F6;
+  --vx-secondary: #E9ECEF;
+  --vx-card: #FFFFFF;
+  --vx-card-elevated: #F9FAFB;
+  --vx-border: rgba(17, 19, 24, 0.10);
+  --vx-border-strong: rgba(17, 19, 24, 0.18);
+  --vx-text: #0F1115;
+  --vx-text-muted: #4E5563;
+  --vx-text-subtle: #4B5563;
+  --vx-glass: rgba(255, 255, 255, 0.72);
+  --vx-glass-strong: rgba(255, 255, 255, 0.88);
+  --vx-silver-a: #111318;
+  --vx-silver-b: #4B5563;
+  --vx-silver-c: #1F2430;
+  --vx-accent-bg: #111318;
+  --vx-accent-fg: #F5F5F5;
+  --vx-glow: rgba(17, 19, 24, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --vx-bg: #08090B;
+  --vx-secondary: #111318;
+  --vx-card: #191C22;
+  --vx-card-elevated: #1F232B;
+  --vx-border: rgba(192, 192, 192, 0.12);
+  --vx-border-strong: rgba(245, 245, 245, 0.22);
+  --vx-text: #F5F5F5;
+  --vx-text-muted: #B4BAC4;
+  --vx-text-subtle: #9AA3B2;
+  --vx-glass: rgba(17, 19, 24, 0.62);
+  --vx-glass-strong: rgba(25, 28, 34, 0.82);
+  --vx-silver-a: #FFFFFF;
+  --vx-silver-b: #C0C0C0;
+  --vx-silver-c: #8E96A4;
+  --vx-accent-bg: #F5F5F5;
+  --vx-accent-fg: #08090B;
+  --vx-glow: rgba(220, 228, 240, 0.16);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    background-color: var(--vx-bg);
+    color: var(--vx-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(192, 192, 192, 0.42);
+  }
+}
+
+.vx-surface-bg {
+  background-color: var(--vx-bg);
+}
+
+.vx-surface-secondary {
+  background-color: var(--vx-secondary);
+}
+
+.vx-surface-card {
+  background-color: var(--vx-card);
+  border-color: var(--vx-border);
+}
+
+.vx-border {
+  border-color: var(--vx-border);
+}
+
+.vx-border-strong {
+  border-color: var(--vx-border-strong);
+}
+
+.vx-text {
+  color: var(--vx-text);
+}
+
+.vx-text-muted {
+  color: var(--vx-text-muted);
+}
+
+.vx-text-subtle {
+  color: var(--vx-text-subtle);
+}
+
+.vx-glass {
+  background-color: var(--vx-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: var(--vx-border);
+}
+
+.vx-glass-strong {
+  background-color: var(--vx-glass-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-color: var(--vx-border-strong);
+}
+
+.vx-silver-text {
+  background-image: linear-gradient(135deg, var(--vx-silver-a) 0%, var(--vx-silver-b) 55%, var(--vx-silver-c) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vx-primary-btn {
+  background-image: linear-gradient(135deg, #F5F5F5 0%, #C8CDD6 100%);
+  color: #08090B;
+}
+
+.vx-primary-btn:hover {
+  background-image: linear-gradient(135deg, #FFFFFF 0%, #D8DCE3 100%);
+}
+
+html:not(.dark) .vx-primary-btn {
+  background-image: linear-gradient(135deg, #1E222A 0%, #08090B 100%);
+  color: #F5F5F5;
+}
+
+html:not(.dark) .vx-primary-btn:hover {
+  background-image: linear-gradient(135deg, #2D3340 0%, #111318 100%);
+}
+
+.vx-moon-aura {
+  box-shadow:
+    0 0 60px rgba(205, 214, 228, 0.16),
+    0 0 120px rgba(192, 192, 192, 0.08);
+}
+
+.vx-moon-mask {
+  mask-image: radial-gradient(circle at center, #000 58%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 58%, transparent 72%);
+}
+
+/* Safe area padding for Android/iOS */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@keyframes lunar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moon-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes star-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-14px, -22px, 0);
+    opacity: 0.25;
+  }
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(10px, -48px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes splash-rise {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stream-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-lunar-spin {
+  animation: lunar-spin 160s linear infinite;
+}
+
+.animate-moon-float {
+  animation: moon-float 9s ease-in-out infinite;
+}
+
+.animate-splash-rise {
+  animation: splash-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-stream-pulse {
+  animation: stream-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+  0%, 45% {
+    opacity: 0.95;
+  }
+  55%, 100% {
+    opacity: 0.15;
+  }
+}
+
+.vx-stream-caret {
+  display: inline-block;
+  width: 6px;
+  height: 1.05em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--vx-silver-a), var(--vx-silver-b));
+  animation: caret-blink 0.95s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lunar-spin,
+  .animate-moon-float,
+  .animate-splash-rise,
+  .animate-fade-up,
+  .animate-stream-pulse,
+  .vx-stream-caret {
+    animation: none !important;
+  }
+  .vx-star,
+  .vx-particle {
+    animation: none !important;
+  }
+}

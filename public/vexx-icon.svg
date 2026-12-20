@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <rect width="192" height="192" rx="44" fill="#08090B"/>
+  <circle cx="96" cy="96" r="64" stroke="url(#silverRing)" stroke-width="2" stroke-opacity="0.45"/>
+  <circle cx="96" cy="96" r="52" fill="#111318" stroke="url(#silverRing)" stroke-width="1.5"/>
+  <path d="M116 58a40 40 0 1 0 0 76 32 32 0 1 1 0-76Z" fill="url(#moonFill)" opacity="0.22"/>
+  <path d="M62 72L96 130L130 72" stroke="url(#vGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 72L96 102L114 72" stroke="#F5F5F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <defs>
+    <linearGradient id="silverRing" x1="32" y1="32" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F5"/>
+      <stop offset="0.5" stop-color="#A8AEB8"/>
+      <stop offset="1" stop-color="#3E434D"/>
+    </linearGradient>
+    <linearGradient id="moonFill" x1="60" y1="54" x2="128" y2="138" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#6B7280"/>
+    </linearGradient>
+    <linearGradient id="vGrad" x1="62" y1="68" x2="130" y2="132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#C0C0C0"/>
+      <stop offset="1" stop-color="#8A909B"/>
+    </linearGradient>
+  </defs>
+</svg>

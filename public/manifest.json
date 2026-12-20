@@ -1,0 +1,18 @@
+{
+  "name": "VexX AI",
+  "short_name": "VexX AI",
+  "description": "Asisten AI futuristik Dark Silver Premium dengan Moon Experience berbasis Google Gemini.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/vexx-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
